@@ -26,6 +26,7 @@ export default function App() {
 
   const movies = data?.results ?? [];
   const totalPages = data?.total_pages ?? 0;
+  const isNotFound = isSuccess && query !== "" && movies.length === 0;
   const handleSearch = (newQuery: string) => {
     if (newQuery === query) return;
     setQuery(newQuery);
@@ -37,6 +38,11 @@ export default function App() {
       <SearchBar onSubmit={handleSearch} />
       {isError && <ErrorMessage />}
       {isLoading && <Loader />}
+      {isNotFound && (
+        <p className={css.notFound}>
+          No movies found for "{query}". Try another search!
+        </p>
+      )}
       {isSuccess && totalPages > 1 && (
         <ReactPaginate
           pageCount={totalPages}

@@ -42,3 +42,11 @@ body{
   border-color: #007bff;
   color: #007bff;
 }
+
+.notFound {
+  text-align: center;
+  font-size: 18px;
+  color: #666;
+  margin-top: 40px;
+  font-weight: 500;
+}
