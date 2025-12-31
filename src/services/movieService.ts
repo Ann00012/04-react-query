@@ -5,7 +5,7 @@ interface MovieServiceProps{
     results:Movie[];
     page: number;
     total_pages: number;
-    total_results: number;
+  total_results: number;
 }
 const ACCESS_TOKEN = import.meta.env.VITE_TMDB_TOKEN;
 const BASE_URL = 'https://api.themoviedb.org/3/search/movie';
